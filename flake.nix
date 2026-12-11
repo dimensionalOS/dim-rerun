@@ -27,7 +27,7 @@
                     pageDeno = nixpkgs-deno.legacyPackages.${system}.deno;
                     denoEnv = "export HOME=$TMPDIR DENO_DIR=$TMPDIR/deno DENO_NO_UPDATE_CHECK=1 DENO_NO_PROMPT=1";
                     frontendFiles = paths: pkgs.lib.fileset.toSource { root = ./frontend; fileset = pkgs.lib.fileset.unions paths; };
-                    pageFiles = frontendFiles [ ./frontend/deno.json ./frontend/deno.lock ./frontend/index.html ./frontend/vite.config.ts ./frontend/tools ./frontend/src ];
+                    pageFiles = frontendFiles [ ./frontend/deno.json ./frontend/deno.lock ./frontend/index.html ./frontend/theme-test.html ./frontend/public ./frontend/vite.config.ts ./frontend/tools ./frontend/src ];
                 in rec {
                 # `deno install --frozen` (deno.lock pins every package) with network, so fixed-output. Its hash is per
                 # build machine (vite's native rollup and esbuild differ by OS and CPU): `deno task update-hashes` refreshes

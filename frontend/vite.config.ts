@@ -14,5 +14,11 @@ export default defineConfig({
     base: "./",
     // dimos-react's source is fetched at build (tools/esm_fetch.ts)
     plugins: [esmFetch(dimosReact), react()],
+    build: {
+        // theme-test.html: every themed view with sample data, for theme screenshots (docs/theme-inventory.md)
+        rollupOptions: { input: { main: "index.html", themeTest: "theme-test.html" } },
+        // gzip-sizing Rerun's ~30 MB wasm overflows the stack under deno's node:zlib ("Maximum call stack size exceeded")
+        reportCompressedSize: false,
+    },
     server: { proxy: { "/api": { target: "http://127.0.0.1:8787", ws: true } } },
 })
