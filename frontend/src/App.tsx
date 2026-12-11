@@ -357,7 +357,7 @@ export function App() {
                 position: "fixed",
                 inset: 0,
                 bottom: "var(--dim-inset-bottom)",
-                background: "var(--bg)",
+                background: "var(--dimos-desktop--primary--bg--page)",
             }}
         >
             <div

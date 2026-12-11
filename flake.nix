@@ -71,7 +71,7 @@
                     dontFixup = true;
                     outputHashMode = "recursive";
                     outputHashAlgo = "sha256";
-                    outputHash = "sha256-c784RCwJbRWPRjMZdAjSA4kzIdLrECCidQSGFqwGkt0=";
+                    outputHash = "sha256-4LxKxpcXaNqPeP3iIMsmPQKxZ58yV89LjpWTfB9DKho=";
                 };
                 # the page: React + Vite against those modules and that dimos-react cache, offline
                 frontend = pkgs.stdenvNoCC.mkDerivation {
