@@ -1,8 +1,13 @@
 title: Rerun
-spec-version: v1.9 # the dimos.yaml spec version this file follows
+spec-version: v1.10 # the dimos.yaml spec version this file follows
 theme: 2 # reads only the --dimos-desktop--… theme variables
 version: "0.4.0" # this app's own version (its latest release tag)
 uses:
+    "@css":
+        - --dimos-desktop--icon--primary
+        - --dimos-desktop--icon--secondary
+        - --dimos-desktop--mode--dark
+        - --dimos-desktop--primary--bg--page
     "@dimos-gateway":
         - GET /active
     "@desktop-gateway":
