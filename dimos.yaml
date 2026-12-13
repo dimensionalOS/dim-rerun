@@ -1,13 +1,8 @@
 title: Rerun
-spec-version: v1.10 # the dimos.yaml spec version this file follows
+spec-version: v1.11 # the dimos.yaml spec version this file follows
 theme: 2 # reads only the --dimos-desktop--… theme variables
 version: "0.4.0" # this app's own version (its latest release tag)
 uses:
-    "@css":
-        - --dimos-desktop--icon--primary
-        - --dimos-desktop--icon--secondary
-        - --dimos-desktop--mode--dark
-        - --dimos-desktop--primary--bg--page
     "@dimos-gateway":
         - GET /active
     "@desktop-gateway":
@@ -150,3 +145,11 @@ nix:
             - packages.x86_64-linux.dimosApp
             - packages.x86_64-linux.dimosApp-x86_64-linux
             - packages.aarch64-darwin.dimosApp-x86_64-linux
+
+# what the pages use of Desktop's page that isn't an endpoint (spec v1.11)
+frontend:
+    css:
+        - --dimos-desktop--icon--primary
+        - --dimos-desktop--icon--secondary
+        - --dimos-desktop--mode--dark
+        - --dimos-desktop--primary--bg--page

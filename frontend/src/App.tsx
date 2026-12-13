@@ -19,6 +19,7 @@ import {
     Toolbar,
     useBackendState,
     useZenoh,
+    useInDesktopShell,
 } from "dimos-react"
 import { call } from "./api.ts"
 import { openApp } from "./dim-app/source/desktop.js"
@@ -133,6 +134,7 @@ function useRerunViewer(
 }
 
 export function App() {
+    const framed = useInDesktopShell()
     const [state, { error: stateError }] = useBackendState("state", {
         url: "api/state",
     }) as [
@@ -414,7 +416,7 @@ export function App() {
             <Hud position="top" data-testid="settings">
                 <Toolbar floating>
                     {/* inside Desktop, its window bar already names the app */}
-                    {self.parent === self && <Label>Rerun</Label>}
+                    {!framed && <Label>Rerun</Label>}
                     <ConnectionStatus
                         state={connected ? "connected" : stateError ? "lost" : "connecting"}
                         label={status}
